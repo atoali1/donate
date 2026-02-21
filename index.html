@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#070717" />
+  <title>ادعم OPBR عرب — صفحة الدعم المادي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg0:#070717;
+      --bg1:#0b0a22;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.12);
+
+      --txt:#eef0ff;
+      --muted: rgba(198,202,240,.70);
+
+      --a: #7c6ff5; /* purple */
+      --b: #00d4ff; /* cyan */
+      --c: #f5a623; /* gold */
+      --d: #e63946; /* red */
+      --ok:#22c55e;
+
+      --r: 26px;
+      --shadow: 0 26px 70px rgba(0,0,0,.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--txt);
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(124,111,245,.22), transparent 55%),
+                  radial-gradient(1000px 560px at 80% 15%, rgba(0,212,255,.18), transparent 55%),
+                  radial-gradient(1000px 560px at 70% 95%, rgba(245,166,35,.14), transparent 55%),
+                  linear-gradient(160deg, var(--bg0), var(--bg1));
+      min-height: 100vh;
+      overflow-x:hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{ width: 7px; }
+    ::-webkit-scrollbar-track{ background: rgba(0,0,0,.25); }
+    ::-webkit-scrollbar-thumb{
+      background: linear-gradient(180deg, rgba(0,212,255,.35), rgba(245,166,35,.35));
+      border-radius: 99px;
+    }
+
+    /* Subtle noise */
+    .noise{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.045;
+      mix-blend-mode: overlay;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      z-index:-1;
+    }
+
+    /* Aurora ribbons */
+    .aurora{
+      position:fixed; inset:-20%;
+      background:
+        radial-gradient(closest-side at 25% 35%, rgba(0,212,255,.18), transparent 60%),
+        radial-gradient(closest-side at 75% 25%, rgba(124,111,245,.18), transparent 60%),
+        radial-gradient(closest-side at 70% 85%, rgba(245,166,35,.14), transparent 60%),
+        radial-gradient(closest-side at 30% 85%, rgba(230,57,70,.12), transparent 60%);
+      filter: blur(30px) saturate(1.2);
+      z-index:-2;
+      animation: aur 18s ease-in-out infinite alternate;
+      transform: translate3d(0,0,0);
+      will-change: transform;
+    }
+    @keyframes aur{
+      from{ transform: translate3d(-2%, -1%, 0) scale(1.02); }
+      to  { transform: translate3d( 2%,  1%, 0) scale(1.06); }
+    }
+
+    /* Layout */
+    .wrap{ max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+    header.hero{
+      padding: 72px 10px 34px;
+      text-align:center;
+    }
+
+    .brand{
+      display:inline-flex;
+      align-items:center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: rgba(226,231,255,.85);
+      font-weight: 800;
+      letter-spacing: .5px;
+      margin-bottom: 18px;
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--b), var(--c));
+      box-shadow: 0 0 18px rgba(0,212,255,.35);
+    }
+
+    .hero-icon{
+      width: 110px; height: 110px;
+      display:block;
+      margin: 0 auto 14px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 30px rgba(0,212,255,.18)) drop-shadow(0 0 26px rgba(245,166,35,.22));
+      animation: floaty 5.2s ease-in-out infinite;
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0) rotate(-2deg); }
+      50%{ transform: translateY(-14px) rotate(2deg); }
+    }
+
+    h1{
+      margin: 0 0 12px;
+      font-size: clamp(34px, 7vw, 64px);
+      line-height: 1.1;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, rgba(0,212,255,.9), rgba(245,166,35,.92));
+      -webkit-background-clip: text;
+      background-clip:text;
+      color: transparent;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
+    }
+
+    .hero-desc{
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      line-height: 2.0;
+      font-size: 15.5px;
+    }
+
+    .row-actions{
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(240,245,255,.92);
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration:none;
+      font-weight: 800;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+    .btn:hover{ transform: translateY(-2px); border-color: rgba(0,212,255,.22); box-shadow: 0 18px 46px rgba(0,0,0,.35); }
+    .btn-primary{
+      border: 1px solid rgba(0,212,255,.22);
+      background: linear-gradient(135deg, rgba(0,212,255,.16), rgba(124,111,245,.12));
+    }
+
+    .divider{
+      margin: 44px 0 26px;
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      color: rgba(215,220,255,.55);
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      font-size: 11px;
+      justify-content:center;
+    }
+    .divider::before,.divider::after{
+      content:"";
+      height:1px;
+      flex: 1;
+      max-width: 220px;
+      background: linear-gradient(90deg, transparent, rgba(0,212,255,.18), rgba(245,166,35,.18), transparent);
+    }
+
+    main.grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      padding-bottom: 86px;
+    }
+    .full{ grid-column: 1 / -1; }
+
+    .card{
+      position:relative;
+      border-radius: var(--r);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      overflow:hidden;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover{ transform: translateY(-6px); border-color: rgba(0,212,255,.22); }
+
+    .card::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 160px at 25% 10%, rgba(0,212,255,.14), transparent 60%),
+                  radial-gradient(600px 160px at 80% 0%, rgba(245,166,35,.10), transparent 60%);
+      opacity: .85;
+      pointer-events:none;
+      filter: blur(10px);
+    }
+    .card > *{ position: relative; z-index: 1; }
+
+    .card-head{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .app-icon{
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      overflow:hidden;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+    .app-icon img{ width:100%; height:100%; object-fit: cover; display:block; }
+
+    .meta h3{ margin:0; font-size: 16px; font-weight: 900; }
+    .meta p { margin: 3px 0 0; color: rgba(198,202,240,.68); font-size: 12px; }
+
+    .chips{
+      margin-inline-start: auto;
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip{
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(235,240,255,.85);
+      white-space: nowrap;
+    }
+    .chip.trc{ border-color: rgba(230,57,70,.32); color: rgba(255,154,160,.95); }
+    .chip.net{ border-color: rgba(0,212,255,.24); color: rgba(170,242,255,.95); }
+
+    .box{
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding: 14px 14px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .box:hover{ border-color: rgba(0,212,255,.20); background: rgba(0,0,0,.28); }
+
+    .label{
+      display:block;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(198,202,240,.62);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .val{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      color: rgba(240,230,200,.92);
+      font-size: 13px;
+      direction:ltr;
+      text-align:left;
+      word-break: break-all;
+      line-height: 1.7;
+      user-select: all;
+    }
+    .val.phone{
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: rgba(0,212,255,.9);
+    }
+
+    .btn-copy{
+      width:100%;
+      margin-top: 12px;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor:pointer;
+      font-weight: 900;
+      font-size: 15px;
+      color: #07101a;
+      background: linear-gradient(135deg, rgba(0,212,255,.92), rgba(124,111,245,.86));
+      box-shadow: 0 14px 36px rgba(0,212,255,.14);
+      transition: transform .2s ease, filter .2s ease;
+      position: relative;
+      overflow:hidden;
+    }
+    .btn-copy:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-copy:active{ transform: scale(.98); }
+
+    .btn-copy.ok{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(21,128,61,.95));
+      color:#fff;
+      box-shadow: 0 14px 36px rgba(34,197,94,.18);
+    }
+
+    .ripple{
+      position:absolute;
+      border-radius: 999px;
+      background: rgba(255,255,255,.35);
+      transform: scale(0);
+      animation: ripple .55s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes ripple{ to{ transform: scale(4.6); opacity: 0; } }
+
+    /* ── USDT Layout (مع QR) ── */
+    .qr-row{
+      display:flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items:flex-start;
+      margin-top: 10px;
+    }
+
+    /* QR frame (بدون أي أنيميشن/دوران) */
+    .qr-wrap{
+      flex: 0 0 auto;
+      padding: 10px;
+      border-radius: 20px;
+
+      /* خلفية أنسب: داكنة/ناعمة بدل الإطار الملون الدوّار */
+      background: linear-gradient(180deg, rgba(7,16,26,.62), rgba(7,12,22,.38));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 18px 44px rgba(0,0,0,.45);
+
+      /* وقف الأنيميشن على الـQR */
+      animation: none !important; /* تعطيل animation نهائياً عبر animation shorthand [web:36] */
+      transition: none !important;
+      transform: none !important;
+    }
+
+    .qr{
+      background: #f7f8ff;
+      border-radius: 14px;
+      padding: 10px;
+      line-height:0;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 10px 26px rgba(0,0,0,.22);
+    }
+
+    .qr img{
+      width: 118px; height: 118px;
+      border-radius: 10px;
+      display:block;
+
+      /* وقف أي أنيميشن/transition على الصورة نفسها */
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+
+    .qr-info{ flex: 1 1 240px; min-width: 240px; }
+
+    .warn{
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(230,57,70,.26);
+      background: rgba(230,57,70,.08);
+      padding: 12px 12px;
+      color: rgba(255,172,176,.92);
+      line-height: 1.85;
+      font-size: 12.7px;
+    }
+    .warn strong{ color: rgba(255,154,160,1); }
+
+    .steps{
+      margin-top: 12px;
+      display:grid;
+      gap: 10px;
+    }
+    .step{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      color: rgba(210,214,245,.72);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    .sn{
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      font-size: 11px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(0,212,255,.92);
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    code{
+      background: rgba(0,212,255,.10);
+      border: 1px solid rgba(0,212,255,.16);
+      color: rgba(210,250,255,.95);
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      direction:ltr;
+      display:inline-block;
+      font-size: 11.5px;
+    }
+
+    footer{
+      text-align:center;
+      padding: 34px 12px 52px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(198,202,240,.72);
+    }
+    footer a{ color: rgba(0,212,255,.92); text-decoration:none; font-weight: 900; }
+    footer a:hover{ text-decoration: underline; }
+
+    .footer-icon{
+      width: 52px; height: 52px;
+      display:block; margin: 0 auto 12px;
+      filter: drop-shadow(0 10px 26px rgba(0,212,255,.14));
+      animation: floaty 5.2s ease-in-out infinite;
+      object-fit: contain;
+    }
+    .copyright{
+      display:block;
+      margin-top: 8px;
+      opacity: .35;
+      font-size: 12px;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      inset-inline: 12px;
+      bottom: 18px;
+      max-width: 520px;
+      margin-inline:auto;
+
+      display:flex;
+      gap: 10px;
+      align-items:center;
+
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(10,18,14,.78);
+      border: 1px solid rgba(34,197,94,.28);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(0,0,0,.45);
+
+      transform: translateY(120%);
+      transition: transform .35s cubic-bezier(.2,.9,.2,1.2);
+      z-index: 9999;
+    }
+    .toast.show{ transform: translateY(0); }
+    .tic{
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      background: rgba(34,197,94,.18);
+      border: 1px solid rgba(34,197,94,.28);
+      flex: 0 0 auto;
+      color: rgba(220,255,235,.95);
+      font-weight: 900;
+    }
+    .tmsg{
+      font-weight: 900;
+      color: rgba(240,255,246,.92);
+      font-size: 14px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px){
+      header.hero{ padding: 56px 6px 28px; }
+      .qr-row{ flex-direction: column; align-items: stretch; }
+      .qr-wrap{ width: fit-content; }
+      .card{ padding: 18px; }
+      .chips{ margin-inline-start: 0; width: 100%; }
+    }
+
+    /* Accessibility: reduce motion when user requests it */
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
+      *{ animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="tic">✓</div>
+    <div class="tmsg" id="tmsg">تم النسخ!</div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <img class="hero-icon" src="https://i.imgur.com/xorPzCq.png" alt="OPBR" />
+
+      <div class="brand">
+        <span class="dot"></span>
+        عرب ATOAli - OPBR
+        <span class="dot"></span>
+      </div>
+
+      <h1>صفحة الدعم المادي</h1>
+      <p class="hero-desc">إذا حبيت تدعمني، اختر طريقة الدفع المناسبة لك (النسخ بضغطة واحدة).</p>
+
+      <div class="row-actions">
+        <a class="btn btn-primary" href="https://www.instagram.com/OPBR.ARAB" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+          @OPBR.ARAB
+        </a>
+        <a class="btn" href="#pay">طرق الدفع</a>
+      </div>
+    </header>
+
+    <div id="pay" class="divider">⚔&nbsp;&nbsp; طرق الدفع المتاحة &nbsp;&nbsp;⚔</div>
+
+    <main class="grid">
+
+      <!-- USDT TRC20 -->
+      <section class="card full" aria-label="USDT TRC20">
+        <div class="card-head">
+          <div class="app-icon">
+            <img src="https://zengo.com/wp-content/uploads/USDT-TRC20.png" alt="USDT" />
+          </div>
+          <div class="meta">
+            <h3>USDT — Tether</h3>
+            <p>عملة رقمية مستقرة</p>
+          </div>
+          <div class="chips">
+            <span class="chip trc">TRC20</span>
+            <span class="chip net">TRON</span>
+          </div>
+        </div>
+
+        <div class="qr-row">
+          <!-- QR (بدون دوران) -->
+          <div class="qr-wrap" aria-label="QR Code">
+            <div class="qr">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=TKhTsoDgdDxmzWnJT1puHDAku2ey89P9vd"
+                alt="QR"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="qr-info">
+            <div class="box">
+              <span class="label">عنوان المحفظة — Wallet Address</span>
+              <div class="val" id="usdt">TKhTsoDgdDxmzWnJT1puHDAku2ey89P9vd</div>
+            </div>
+
+            <button class="btn-copy" type="button" data-copy="#usdt" data-label="عنوان المحفظة">
+              📋&nbsp; نسخ عنوان المحفظة
+            </button>
+
+            <div class="warn">
+              ⚠️ تأكد من اختيار شبكة <strong>TRC20 (TRON)</strong> حصراً عند الإرسال — الإرسال عبر شبكة أخرى قد يؤدي لفقدان الأموال.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OKX -->
+      <section class="card" aria-label="OKX">
+        <div class="card-head">
+          <div class="app-icon">
+            <img src="https://play-lh.googleusercontent.com/TjM3iJJHQBi8yvElMbbP3AJieBK0jAjGKO5oQKUVg09qYPZiADjtjQEBAhMCIB09Ky0" alt="OKX" loading="lazy" />
+          </div>
+          <div class="meta">
+            <h3>OKX Exchange</h3>
+            <p>منصة العملات الرقمية</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="label">معرّف المستخدم — User ID</span>
+          <div class="val" id="okx">714183031661457964</div>
+        </div>
+
+        <button class="btn-copy" type="button" data-copy="#okx" data-label="UID">
+          📋&nbsp; نسخ الـ UID
+        </button>
+
+        <div class="steps">
+          <div class="step"><div class="sn">1</div><div>افتح OKX ← وافتح <strong>قائمة الأصول</strong></div></div>
+          <div class="step"><div class="sn">2</div><div>اضغط سحب وحدد العملة</div></div>
+          <div class="step"><div class="sn">3</div><div>ثم مستخدموا OKX وادخل الـUID الذي هنا</div></div>
+        </div>
+      </section>
+
+      <!-- Zain Cash -->
+      <section class="card" aria-label="Zain Cash">
+        <div class="card-head">
+          <div class="app-icon">
+            <img src="https://play-lh.googleusercontent.com/pLIrAa0PR9yFaK5CAQM0kiF3RZ5kID5srXqBJS8SjmP3wbHtEV--ANqhjv21EEIllb4" alt="Zain Cash" loading="lazy" />
+          </div>
+          <div class="meta">
+            <h3>Zain Cash</h3>
+            <p>محفظة زين كاش — العراق</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="label">رقم الهاتف</span>
+          <div class="val phone" id="zain">+964 774 986 4023</div>
+        </div>
+
+        <button class="btn-copy" type="button" data-copy-text="+9647749864023" data-label="رقم زين كاش">
+          📋&nbsp; نسخ الرقم
+        </button>
+
+        <div class="steps">
+          <div class="step"><div class="sn">1</div><div>افتح Zain Cash ← <strong>تحويل أموال</strong></div></div>
+          <div class="step"><div class="sn">2</div><div>أدخل الرقم والمبلغ وأكّد</div></div>
+        </div>
+      </section>
+
+      <!-- Super Qi -->
+      <section class="card" aria-label="Super Qi">
+        <div class="card-head">
+          <div class="app-icon">
+            <img src="https://i.imgur.com/kLbNlVs.png" alt="Super Qi" loading="lazy" />
+          </div>
+          <div class="meta">
+            <h3>Super Qi</h3>
+            <p>سوبر كي — العراق</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="label">رقم الهاتف</span>
+          <div class="val phone" id="sqi">+964 774 986 4023</div>
+        </div>
+
+        <button class="btn-copy" type="button" data-copy-text="+9647749864023" data-label="رقم Super Qi">
+          📋&nbsp; نسخ الرقم
+        </button>
+
+        <div class="steps">
+          <div class="step"><div class="sn">1</div><div>افتح سوبر كي ← <strong>إرسال</strong></div></div>
+          <div class="step"><div class="sn">2</div><div>أدخل رقم الهاتف والمبلغ وأكّد</div></div>
+        </div>
+      </section>
+
+      <!-- Asiacell -->
+      <section class="card" aria-label="Asiacell">
+        <div class="card-head">
+          <div class="app-icon">
+            <img src="https://play-lh.googleusercontent.com/m8NJa95C95RIHQJR_WyUIJR5SaApUF4_kFzaDsuMtT2OLzrurgeeJwacjXayCHbi498Q=w240-h480-rw" alt="Asiacell" loading="lazy" />
+          </div>
+          <div class="meta">
+            <h3>Asiacell</h3>
+            <p>آسياسيل — تحويل رصيد</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="label">رقم الهاتف</span>
+          <div class="val phone" id="asia">0774 986 4023</div>
+        </div>
+
+        <button class="btn-copy" type="button" data-copy-text="07749864023" data-label="رقم آسياسيل">
+          📋&nbsp; نسخ الرقم
+        </button>
+
+        <div class="steps">
+          <div class="step"><div class="sn">1</div><div>كود التحويل: <code>*123*المبلغ*077498640#</code></div></div>
+          <div class="step"><div class="sn">2</div><div>أو من <strong>My Asiacell</strong> ← تحويل رصيد</div></div>
+          <div class="step"><div class="sn">3</div><div>أكّد بإرسال <strong>1</strong> عبر الرسالة النصية</div></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <img class="footer-icon" src="https://i.imgur.com/xorPzCq.png" alt="OPBR" />
+      <div>شكراً جزيلاً على دعمك</div>
+      <div>تابع آخر أخبار OPBR على إنستغرام</div>
+      <div style="margin-top:8px">
+        <a href="https://www.instagram.com/OPBR.ARAB" target="_blank" rel="noopener">@OPBR.ARAB</a>
+      </div>
+      <span class="copyright">© 2026 OPBR.ARAB — جميع الحقوق محفوظة</span>
+    </footer>
+  </div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const tmsg  = document.getElementById('tmsg');
+
+    function showToast(text){
+      tmsg.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function addRipple(btn, e){
+      const r = document.createElement('span');
+      const rc = btn.getBoundingClientRect();
+      const size = Math.max(rc.width, rc.height);
+      r.className = 'ripple';
+      r.style.width = size + 'px';
+      r.style.height = size + 'px';
+      r.style.left = (e.clientX - rc.left - size/2) + 'px';
+      r.style.top  = (e.clientY - rc.top  - size/2) + 'px';
+      btn.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+    }
+
+    async function writeClipboard(text){
+      if (navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+
+    function normalizeText(s){
+      return (s || '').toString().trim().replace(/\s/g, '');
+    }
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy],[data-copy-text]');
+      if (!btn) return;
+
+      addRipple(btn, e);
+
+      const label = btn.getAttribute('data-label') || 'النص';
+      let val = btn.getAttribute('data-copy-text');
+
+      if (!val){
+        const sel = btn.getAttribute('data-copy');
+        const el  = sel ? document.querySelector(sel) : null;
+        val = el ? el.textContent : '';
+      }
+
+      val = normalizeText(val);
+
+      const orig = btn.dataset.orig || btn.innerHTML;
+      btn.dataset.orig = orig;
+
+      try{
+        await writeClipboard(val);
+        btn.classList.add('ok');
+        btn.innerHTML = '✅&nbsp; تم النسخ!';
+        showToast(`تم نسخ ${label}: ${val.length > 28 ? (val.slice(0,28) + '…') : val}`);
+      }catch(err){
+        showToast('تعذّر النسخ — جرّب النسخ يدويًا');
+      }finally{
+        clearTimeout(btn._rt);
+        btn._rt = setTimeout(() => {
+          btn.classList.remove('ok');
+          btn.innerHTML = orig;
+        }, 2400);
+      }
+    });
+  </script>
+</body>
+</html>
